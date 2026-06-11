@@ -1,0 +1,63 @@
+-- Script UI Modern - By Jow
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Membuat ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "JowUI"
+screenGui.Parent = playerGui
+
+-- Membuat Frame Utama
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 150)
+frame.Position = UDim2.new(0.5, -100, 0.5, -75)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+-- Efek Rounded Corner
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+-- Title "By Jow"
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "By Jow"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.BackgroundTransparency = 1
+title.Parent = frame
+
+-- Tombol GET BUNNY
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 160, 0, 50)
+button.Position = UDim2.new(0.5, -80, 0.5, 0)
+button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+button.Text = "GET BUNNY"
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Font = Enum.Font.GothamBold
+button.TextSize = 16
+button.Parent = frame
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 8)
+btnCorner.Parent = button
+
+-- Fungsi Remote
+local remote = game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("HiveInfo")
+
+button.MouseButton1Click:Connect(function()
+    for i = 1, 10 do
+        remote:FireServer(tostring(i))
+        print("Mengirim: " .. i)
+    end
+    
+    -- Feedback visual singkat
+    button.Text = "Sent!"
+    wait(1)
+    button.Text = "GET BUNNY"
+end)
